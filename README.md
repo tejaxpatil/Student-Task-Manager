@@ -38,3 +38,10 @@ This is a frontend demonstration application with client-side user registration,
 ## Team boundaries
 
 See `docs/TEAM_HANDOFF.md` before working on shared files.
+
+
+
+## Project Documentation
+
+- [Product Requirements Document](docs/Student_Task_Manager_PRD.pdf)
+- [Team Handoff](docs/TEAM_HANDOFF.md)
