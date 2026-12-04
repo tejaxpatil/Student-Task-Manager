@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student Task Manager · User Flows &amp; Wireframes</title>
+<style>
+:root{--bg:#f4f5f8;--card:#fff;--ink:#16181f;--mute:#656b7a;--line:#d9dce4;--acc:#4f5bd5;--accb:#e8eafc;--wf:#eceef3;--wf2:#cfd3dd;--ok:#0f8a5f;--okb:#dcf3e9;--pr:#b26b00;--prb:#fdf0d6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1015;--card:#181b22;--ink:#eceef3;--mute:#9ba1b0;--line:#2a2e39;--acc:#8b95ff;--accb:#232748;--wf:#232733;--wf2:#3a3f50;--ok:#46d6a0;--okb:#14352a;--pr:#f3b24a;--prb:#3a2c10;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1015;--card:#181b22;--ink:#eceef3;--mute:#9ba1b0;--line:#2a2e39;--acc:#8b95ff;--accb:#232748;--wf:#232733;--wf2:#3a3f50;--ok:#46d6a0;--okb:#14352a;--pr:#f3b24a;--prb:#3a2c10;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 48px}h1{font-size:23px;margin:0}.sub{color:var(--mute);margin:3px 0 18px;font-size:13px}
+h2{font-size:15px;margin:26px 0 10px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-bottom:6px}
+.b{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px}.b.ok{background:var(--okb);color:var(--ok)}.b.pr{background:var(--prb);color:var(--pr)}
+.flow{overflow-x:auto}.flow svg{min-width:860px;width:100%;height:auto}
+.flow text{font:12px system-ui,sans-serif;fill:var(--ink)}.flow .n{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.flow .np{fill:var(--prb);stroke:var(--pr);stroke-width:1.5;stroke-dasharray:4 3}.flow .no{fill:var(--okb);stroke:var(--ok);stroke-width:1.5}
+.flow .a{stroke:var(--mute);stroke-width:1.5;fill:none}.flow .al{font-size:10.5px;fill:var(--mute)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}@media(max-width:760px){.stage{grid-template-columns:1fr}}
+.frame{border:2px solid var(--wf2);border-radius:12px;background:var(--card);overflow:hidden;position:relative}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--wf)}.bar i{width:9px;height:9px;border-radius:50%;background:var(--wf2)}
+.scr{padding:16px;min-height:360px}.row{display:flex;gap:8px;align-items:center}.sp{justify-content:space-between}
+.t{height:10px;background:var(--wf2);border-radius:5px;margin:6px 0}.t.s{width:40%}.t.m{width:65%}.t.l{width:90%}
+.h{height:18px;background:var(--ink);opacity:.8;border-radius:5px;width:70%;margin:8px 0}
+.inp{border:1.5px solid var(--wf2);border-radius:8px;padding:8px 10px;color:var(--mute);font-size:12px;margin:6px 0;background:var(--card)}
+.lab{font-size:11px;color:var(--mute);margin-top:8px}
+.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;text-align:center}.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--wf2)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.cards3 div{background:var(--wf);border-radius:8px;padding:10px;height:70px}
+.task{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px;margin:5px 0;font-size:12px}
+.cb{width:14px;height:14px;border:1.5px solid var(--wf2);border-radius:4px;flex:none}.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.tag{font-size:10px;background:var(--accb);color:var(--acc);padding:1px 7px;border-radius:99px}.grp{font-size:11px;font-weight:700;color:var(--mute);margin:12px 0 2px;text-transform:uppercase;letter-spacing:.05em}
+.chip{font-size:11px;border:1px solid var(--wf2);border-radius:99px;padding:2px 10px}
+.pin{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--card)}
+.notes{display:grid;gap:8px;align-content:start}.note{display:flex;gap:10px;font-size:13px}.note b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+.note span{color:var(--mute)}.story{font-size:11px;background:var(--accb);color:var(--acc);padding:0 7px;border-radius:99px;margin-left:4px;white-space:nowrap}
+.err{color:#d23c3c;font-size:11px;margin-top:-2px}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Student Task Manager · User Flows &amp; Wireframes</h1>
+<p class="sub">Companion to the PRD · low-fidelity grayscale wireframes by Tejas Patil · illustrates the intended design, not screenshots of the built UI</p>
+
+<div class="legend"><span><span class="b ok">UI in repo</span> built in Sprint 1 (STM-6, 9, 13 and more)</span><span><span class="b pr">Proposed</span> next-iteration idea in the PRD, not built yet</span></div>
+
+<h2>User flow</h2>
+<div class="card flow"><svg viewBox="0 0 900 290" role="img" aria-label="User flow from home to register or login, dashboard, add task and contact">
+<defs><marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="var(--mute)"/></marker></defs>
+<rect class="no" x="10" y="105" width="110" height="46" rx="10"/><text x="65" y="133" text-anchor="middle">Home</text>
+<rect class="no" x="190" y="35" width="120" height="46" rx="10"/><text x="250" y="63" text-anchor="middle">Register</text>
+<rect class="no" x="190" y="175" width="120" height="46" rx="10"/><text x="250" y="203" text-anchor="middle">Log in</text>
+<rect class="np" x="390" y="105" width="130" height="46" rx="10"/><text x="455" y="133" text-anchor="middle">Dashboard</text>
+<rect class="np" x="600" y="35" width="130" height="46" rx="10"/><text x="665" y="63" text-anchor="middle">Add task</text>
+<rect class="np" x="600" y="175" width="150" height="46" rx="10"/><text x="675" y="203" text-anchor="middle">Edit / complete / delete</text>
+<rect class="n" x="190" y="245" width="120" height="38" rx="10"/><text x="250" y="269" text-anchor="middle">Contact</text>
+<rect class="n" x="360" y="245" width="130" height="38" rx="10"/><text x="425" y="269" text-anchor="middle">Message sent</text>
+<path class="a" d="M120 118 L190 60" marker-end="url(#m)"/><path class="a" d="M120 138 L190 198" marker-end="url(#m)"/>
+<path class="a" d="M310 58 L400 108" marker-end="url(#m)"/><text class="al" x="345" y="76">success</text>
+<path class="a" d="M310 198 L400 148" marker-end="url(#m)"/><text class="al" x="345" y="190">success</text>
+<path class="a" d="M520 118 L600 62" marker-end="url(#m)"/><path class="a" d="M520 138 L600 198" marker-end="url(#m)"/>
+<path class="a" d="M665 81 C665 100 560 100 520 112" marker-end="url(#m)"/><text class="al" x="590" y="104">saved</text>
+<path class="a" d="M70 151 C70 262 120 264 190 264" marker-end="url(#m)"/><path class="a" d="M310 264 L360 264" marker-end="url(#m)"/>
+<path class="a" d="M250 175 C250 150 250 150 250 150" /><text class="al" x="12" y="168">error → stay on form</text>
+</svg></div>
+
+<h2>Wireframes</h2>
+<div class="tabs" id="tabs"></div>
+<div class="stage"><div class="frame" id="frame"></div><div class="notes card" id="notes"></div></div>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const nav=`<div class="row sp"><b>◧ TaskManager</b><div class="row"><span class="chip">Contact</span><span class="chip">Log in</span><span class="btn" style="padding:4px 10px">Sign up</span></div></div>`;
+const task=(t,c,col,d)=>`<div class="task"><span class="cb"></span><span style="flex:1">${t}</span><span class="tag">${c}</span><span class="dot" style="background:${col}"></span><span style="color:var(--mute)">${d}</span></div>`;
+const S={
+home:{b:"ok",jira:"STM-13",t:"Home",h:`<div class="scr">${nav}<div style="padding:26px 0 8px"><div class="h" style="width:80%;height:24px"></div><div class="h" style="width:55%;height:24px"></div><div class="t m"></div><div class="t l"></div><div class="row" style="margin-top:14px"><span class="btn">Get started</span><span class="btn o">Log in</span></div></div><div class="cards3"><div><div class="t m"></div><div class="t s"></div></div><div><div class="t m"></div><div class="t s"></div></div><div><div class="t m"></div><div class="t s"></div></div></div></div><span class="pin" style="left:34px;top:196px">1</span><span class="pin" style="left:118px;top:196px">2</span><span class="pin" style="right:12px;top:48px">3</span>`,
+ n:[["Primary call to action leads to registration","US-1"],["Secondary action leads to login","US-2"],["Navigation collapses to a menu below 768 px (goal G4)",""],]},
+register:{b:"ok",jira:"STM-6 / 7",t:"Register",h:`<div class="scr" style="max-width:340px;margin:0 auto"><div class="h" style="width:55%"></div><div class="lab">Full name</div><div class="inp">Tejas Patil</div><div class="lab">Email</div><div class="inp" style="border-color:#d23c3c">tejas@</div><div class="err">Enter a valid email address</div><div class="lab">Password</div><div class="inp row sp">••••••• <span>👁</span></div><div class="lab" style="margin-top:2px">At least 8 characters</div><div class="btn" style="width:100%;margin-top:12px">Create account</div><div class="t m" style="margin:14px auto"></div></div><span class="pin" style="left:50%;top:150px;margin-left:150px">1</span><span class="pin" style="left:50%;top:238px;margin-left:150px">2</span><span class="pin" style="left:50%;top:292px;margin-left:150px">3</span>`,
+ n:[["Inline validation next to each field; nothing is cleared on error","US-1"],["Show/hide password and a visible rule (8+ characters, assumption)","US-1"],["Success goes to the dashboard; duplicate email shows a clear message","US-1"]]},
+login:{b:"ok",jira:"STM-9 / 10",t:"Log in",h:`<div class="scr" style="max-width:340px;margin:0 auto"><div class="h" style="width:40%"></div><div class="inp" style="border-color:#d23c3c;color:#d23c3c;font-size:11px">Email or password is incorrect</div><div class="lab">Email</div><div class="inp">tejas@example.com</div><div class="lab">Password</div><div class="inp row sp">••••••• <span>👁</span></div><div class="btn" style="width:100%;margin-top:14px">Log in</div><div class="t m" style="margin:14px auto"></div></div><span class="pin" style="left:50%;top:70px;margin-left:150px">1</span><span class="pin" style="left:50%;top:222px;margin-left:150px">2</span>`,
+ n:[["One generic error; it does not reveal which field was wrong (security)","US-2"],["Button shows a loading state while signing in","US-2"]]},
+dash:{b:"pr",jira:"Next iteration",t:"Dashboard v2",h:`<div class="scr"><div class="row sp"><b>Hi, Tejas</b><span class="btn">+ Add task</span></div><div class="row" style="margin-top:10px"><span class="chip">All courses ▾</span><span class="chip">Any priority ▾</span></div><div class="grp">Overdue · 1</div>${task("DBMS assignment","DBMS","#d23c3c","Mon")}<div class="grp">Today · 2</div>${task("Prepare lab slides","SPM","#e69a1c","5 pm")}${task("Club budget sheet","Club","#7a82a6","8 pm")}<div class="grp">This week · 1</div>${task("Mock test revision","AI","#2e9d6b","Fri")}</div><span class="pin" style="right:14px;top:50px">1</span><span class="pin" style="left:12px;top:94px">2</span><span class="pin" style="left:12px;top:150px">3</span>`,
+ n:[["Add task is always visible; the goal is under 15 seconds","US-3"],["Filter by course and priority","US-4"],["Grouped by urgency: Overdue, Today, This week, Later","US-4"],["Built today: stat cards (Total, Pending, Completed), filter All / Pending / Done, add task with title and course, tick to complete, Delete","US-3"],["Proposed here: due date, priority, grouping by urgency, edit and undo","US-4"],["Empty state explains what to do next","US-4"]]},
+add:{b:"pr",jira:"Next iteration",t:"Add task v2",h:`<div class="scr" style="background:var(--wf)"><div class="card" style="max-width:340px;margin:0 auto"><b>New task</b><div class="lab">Title *</div><div class="inp">Prepare lab slides</div><div class="lab">Due date</div><div class="inp">Fri, 12 Dec</div><div class="lab">Priority</div><div class="row"><span class="chip">Low</span><span class="chip" style="background:var(--accb)">Medium</span><span class="chip">High</span></div><div class="lab">Course (optional)</div><div class="inp">SPM ▾</div><div class="row" style="justify-content:flex-end;margin-top:12px"><span class="btn o">Cancel</span><span class="btn">Save task</span></div></div></div><span class="pin" style="left:50%;top:78px;margin-left:140px">1</span><span class="pin" style="left:50%;top:172px;margin-left:140px">2</span><span class="pin" style="left:50%;top:314px;margin-left:140px">3</span>`,
+ n:[["Only the title is required; everything else is optional to keep it fast","US-3"],["Priority is a one-tap segmented control, not a dropdown","US-3"],["Enter key saves; the new task appears in the list immediately","US-3"],["Built today: an inline form with title and course; this modal adds due date and priority","US-3"]]},
+contact:{b:"ok",jira:"STM-16 / 17",t:"Contact",h:`<div class="scr" style="max-width:340px;margin:0 auto"><div class="h" style="width:50%"></div><div class="lab">Name</div><div class="inp">Your name</div><div class="lab">Email</div><div class="inp">you@example.com</div><div class="lab">Message</div><div class="inp" style="height:80px">…</div><div class="btn" style="margin-top:10px">Send message</div><div class="inp" style="margin-top:14px;background:var(--okb);color:var(--ok);border-color:var(--ok);font-size:11px">✓ Thanks, we’ve received your message</div></div><span class="pin" style="left:50%;top:234px;margin-left:150px">1</span><span class="pin" style="left:50%;top:310px;margin-left:150px">2</span>`,
+ n:[["All three fields are required; the test plan in STM-17 covers valid and invalid cases","US-6"],["A confirmation replaces the form after sending","US-6"],["The built version also has a Subject / Topic dropdown; backend submission is not yet integrated","US-6"]]}};
+let cur="home";
+function show(){$("tabs").innerHTML=Object.entries(S).map(([k,v])=>`<button class="tab ${k===cur?"on":""}" data-k="${k}">${v.t}</button>`).join("");
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cur=b.dataset.k;show()});
+const s=S[cur];$("frame").innerHTML=`<div class="bar"><i></i><i></i><i></i><span style="margin-left:auto" class="b ${s.b}">${s.b==="ok"?"UI in repo":"Proposed"} · ${s.jira}</span></div>`+s.h;
+$("notes").innerHTML=`<b>${s.t}: design notes</b>`+s.n.map((n,i)=>`<div class="note"><b>${i+1}</b><div>${n[0]}${n[1]?`<span class="story">${n[1]}</span>`:""}</div></div>`).join("")}
+show();
+</script></body></html>

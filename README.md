@@ -45,3 +45,4 @@ See `docs/TEAM_HANDOFF.md` before working on shared files.
 
 - [Product Requirements Document](docs/PRD_Student_Task_Manager.pdf)
 - [Team Handoff](docs/TEAM_HANDOFF.md)
+- [Interactive User Flows & Wireframes](https://tejaxpatil.github.io/Student-Task-Manager/wireframes/)
