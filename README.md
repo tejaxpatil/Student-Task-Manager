@@ -43,5 +43,5 @@ See `docs/TEAM_HANDOFF.md` before working on shared files.
 
 ## Project Documentation
 
-- [Product Requirements Document](docs/Student_Task_Manager_PRD.pdf)
+- [Product Requirements Document](docs/PRD_Student_Task_Manager.pdf)
 - [Team Handoff](docs/TEAM_HANDOFF.md)
